@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📅 Interactive Wall Calendar (TUF Assessment)
 
-## Getting Started
+An interactive, highly-responsive wall calendar built from the ground up using **Next.js**, **Tailwind CSS**, and **TypeScript**. 
 
-First, run the development server:
+This system moves beyond standard calendar designs by faithfully replicating the aesthetic of a physical wire-bound wall calendar, complete with a custom date-range selection mechanic and a state-persistent notes section.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Core Features
+
+* **Custom Date Range Selection:** Implements a uniquely deliberate selection system.
+  * **Start Date:** Clicking initiates the range.
+  * **Hover Preview:** Hovering over subsequent dates visually previews the highlighted range dynamically.
+  * **End Date Lock-in:** Clicking on the end date finally confirms and locks the time span.
+* **Persistent Monthly Notes:** Complete with a lined-paper aesthetic, the notes section automatically persists data to `localStorage`. Notes are scoped specifically by month—meaning what you write in April stays in April!
+* **Dynamic Month Handling:** Utilizing `date-fns` to flawlessly handle leap years, variable month lengths, and padding for previous/next month calendar rollovers.
+* **Responsive Wall Calendar Aesthetic:** 
+  * Features a top metallic spiral binding effect and a diagonally-masked hero banner.
+  * Scales perfectly from ultra-wide desktop monitors down to stacked layouts on mobile devices.
+
+## 🛠️ Technology Stack
+* **Framework:** Next.js (App Router)
+* **Language:** TypeScript
+* **Styling:** Tailwind CSS
+* **Date Utilities:** `date-fns`
+* **Icons:** `lucide-react`
+
+## 🚀 How to Run Locally
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/pramodacn2005/interactive-wall-calendar.git
+   cd interactive-wall-calendar
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **View the calendar**
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 📂 Key Project Structure
+
+```text
+src/
+├── app/
+│   ├── page.tsx               # Main entry point & Application State Coordinator
+│   └── globals.css            # Global Tailwind bindings
+├── components/
+│   ├── WallCalendar.tsx       # Primary wrapper & layout engine
+│   ├── CalendarHero.tsx       # Mountain picture, Month Navigation, & "Today" handler
+│   ├── CalendarGrid.tsx       # Renders the date grid, handles hover logic & range highlighting 
+│   └── NotesSection.tsx       # Lined notepad system with localStorage syncing
+└── lib/
+    └── utils.ts               # tailwind-merge (cn) styling utilities
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎥 Demonstration Highlights
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Date Highlights**: The current "Real-world" day is boldly highlighted to keep the user oriented.
+- **Fluid Navigation**: Switching months dynamically recalculates the exact grid boundaries necessary without page reloads.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Built for the Take-U-Forward (TUF) Frontend Assessment.*
